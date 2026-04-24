@@ -1,0 +1,30 @@
+---
+interface Props {
+  title: string;
+  date: Date;
+  description: string;
+  slug: string;
+  status: 'shipped' | 'building' | 'archived';
+  featured?: boolean;
+  url?: string;
+  github?: string;
+  tags?: string[];
+}
+
+const { title, date, description, slug, status, featured = false, tags } = Astro.props;
+const formatted = date.toISOString().slice(0, 10);
+---
+<a href={`/projects/${slug}`} class={`card${featured ? ' card--featured' : ''}`}>
+  <div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+    <span class="label">Projects —</span>
+    <span class={`status status--${status}`}>{status}</span>
+  </div>
+  <span class="card-title">{title}</span>
+  <span class="card-meta">{formatted}</span>
+  {description && <span class="card-description">{description}</span>}
+  {tags && tags.length > 0 && (
+    <ul class="tag-list" style="margin-top: var(--space-xs);">
+      {tags.map(tag => <li><span class="tag">{tag}</span></li>)}
+    </ul>
+  )}
+</a>

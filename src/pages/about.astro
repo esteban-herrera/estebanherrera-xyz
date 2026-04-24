@@ -1,0 +1,31 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import '../styles/prose.css';
+---
+<PageLayout title="About" description="About Esteban Herrera — product manager, photographer, builder.">
+  <div class="page-header">
+    <p class="label">About —</p>
+    <h1>Esteban Herrera</h1>
+  </div>
+
+  <div style="max-width: 600px;">
+    <div class="prose">
+      <p>Product manager based in Seattle. I work on products that help people get things done. Before that, I wore a lot of hats at smaller companies.</p>
+      <p>I build side projects, take photos on weekends, and write occasionally about what I'm learning.</p>
+    </div>
+
+    <hr />
+
+    <h2 style="margin-bottom: var(--space-md);">Resume</h2>
+    <a href="/resume.pdf" class="btn btn-solid" download>Download Resume (PDF)</a>
+
+    <hr />
+
+    <h2 style="margin-bottom: var(--space-md);">Contact</h2>
+    <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-sm);">
+      <li><a href="mailto:estebanherrera2@gmail.com" class="btn">Email</a></li>
+      <li><a href="https://github.com/esteban-herrera" class="btn" target="_blank" rel="noopener">GitHub</a></li>
+      <li><a href="https://linkedin.com/in/estebanherrera" class="btn" target="_blank" rel="noopener">LinkedIn</a></li>
+    </ul>
+  </div>
+</PageLayout>

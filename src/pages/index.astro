@@ -1,0 +1,99 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('writing', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const allProjects = await getCollection('projects');
+const featured = allProjects.find(p => p.data.featured);
+
+const recentAlbum = (await getCollection('photography'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())[0];
+---
+<PageLayout title="Home">
+  <section style="padding: var(--space-2xl) 0 var(--space-xl);">
+    <p class="label">Product Manager · Photographer · Builder</p>
+    <h1 style="margin-top: var(--space-sm);">Esteban<br/>Herrera</h1>
+    <p style="margin-top: var(--space-lg); max-width: 480px; border-left: var(--border-accent); padding-left: var(--space-md); color: var(--color-ink-muted);">
+      Building products in Seattle. Writing about the work. Taking photos in between.
+    </p>
+    <div style="display: flex; gap: var(--space-sm); margin-top: var(--space-lg); flex-wrap: wrap;">
+      <a href="/writing" class="btn btn-solid">Read the blog</a>
+      <a href="/about" class="btn">About me</a>
+    </div>
+  </section>
+
+  <hr />
+
+  <section style="margin-top: var(--space-xl);">
+    <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-sm);">
+      <div>
+        <p class="label">Recent writing</p>
+        <h2 style="margin-top: var(--space-xs);">Latest posts</h2>
+      </div>
+      <a href="/writing" class="btn">All posts</a>
+    </div>
+    <div class="card-grid">
+      {posts.map(post => (
+        <PostCard
+          title={post.data.title}
+          date={post.data.date}
+          description={post.data.description}
+          slug={post.slug}
+          tags={post.data.tags}
+        />
+      ))}
+    </div>
+  </section>
+
+  {featured && (
+    <>
+      <hr />
+      <section style="margin-top: var(--space-xl);">
+        <p class="label">Featured project</p>
+        <h2 style="margin-top: var(--space-xs); margin-bottom: var(--space-lg);">What I'm building</h2>
+        <ProjectCard
+          title={featured.data.title}
+          date={featured.data.date}
+          description={featured.data.description}
+          slug={featured.slug}
+          status={featured.data.status}
+          featured={true}
+          url={featured.data.url}
+          github={featured.data.github}
+          tags={featured.data.tags}
+        />
+      </section>
+    </>
+  )}
+
+  {recentAlbum && (
+    <>
+      <hr />
+      <section style="margin-top: var(--space-xl);">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; margin-bottom: var(--space-lg); flex-wrap: wrap; gap: var(--space-sm);">
+          <div>
+            <p class="label">Photography</p>
+            <h2 style="margin-top: var(--space-xs);">{recentAlbum.data.title}</h2>
+          </div>
+          <a href="/photography" class="btn">All albums</a>
+        </div>
+        <div class="photo-grid">
+          {recentAlbum.data.images.slice(0, 4).map(img => (
+            <a href={`/photography/${recentAlbum.slug}`} class="photo-grid-item">
+              <img
+                src={`/photography/${recentAlbum.slug}/${img.file}`}
+                alt={img.caption ?? ''}
+                loading="lazy"
+              />
+            </a>
+          ))}
+        </div>
+      </section>
+    </>
+  )}
+</PageLayout>

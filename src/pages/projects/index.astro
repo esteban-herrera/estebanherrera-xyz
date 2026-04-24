@@ -1,0 +1,30 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { getCollection } from 'astro:content';
+
+const projects = (await getCollection('projects'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<PageLayout title="Projects" description="Things I've built, am building, and have archived.">
+  <div class="page-header">
+    <p class="label">Projects —</p>
+    <h1>Projects</h1>
+    <p>Things I've built, am building, and have archived.</p>
+  </div>
+  <div class="card-grid">
+    {projects.map(project => (
+      <ProjectCard
+        title={project.data.title}
+        date={project.data.date}
+        description={project.data.description}
+        slug={project.slug}
+        status={project.data.status}
+        featured={project.data.featured}
+        url={project.data.url}
+        github={project.data.github}
+        tags={project.data.tags}
+      />
+    ))}
+  </div>
+</PageLayout>

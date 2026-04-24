@@ -1,0 +1,27 @@
+---
+import PostLayout from '../../layouts/PostLayout.astro';
+import { getCollection, getEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('writing', ({ data }) => !data.draft);
+  return posts.map(post => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = await getEntry('writing', slug!);
+if (!post) return Astro.redirect('/404');
+
+const { Content } = await post.render();
+
+function readTime(body: string) {
+  return Math.max(1, Math.ceil(body.split(/\s+/).length / 200));
+}
+---
+<PostLayout
+  title={post.data.title}
+  description={post.data.description}
+  date={post.data.date}
+  readTime={readTime(post.body)}
+>
+  <Content />
+</PostLayout>

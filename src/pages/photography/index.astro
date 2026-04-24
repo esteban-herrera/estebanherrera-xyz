@@ -1,0 +1,33 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { getCollection } from 'astro:content';
+
+const albums = (await getCollection('photography'))
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
+---
+<PageLayout title="Photography" description="Photo albums from travels and explorations.">
+  <div class="page-header">
+    <p class="label">Photography —</p>
+    <h1>Photography</h1>
+    <p>Albums from travels and explorations.</p>
+  </div>
+  <div class="card-grid">
+    {albums.map(album => (
+      <a href={`/photography/${album.slug}`} class="card" style="padding: 0; overflow: hidden;">
+        <div class="photo-grid-item" style="border: none; aspect-ratio: 3/2;">
+          <img
+            src={`/photography/${album.slug}/${album.data.cover}`}
+            alt={album.data.title}
+            loading="lazy"
+          />
+        </div>
+        <div style="padding: var(--space-md); display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span class="label">Photography —</span>
+          <span class="card-title">{album.data.title}</span>
+          <span class="card-meta">{album.data.date.toISOString().slice(0, 10)} · {album.data.images.length} photos</span>
+          <span class="card-description">{album.data.description}</span>
+        </div>
+      </a>
+    ))}
+  </div>
+</PageLayout>

@@ -1,0 +1,29 @@
+---
+interface ImageEntry {
+  file: string;
+  caption?: string;
+}
+
+interface Props {
+  images: ImageEntry[];
+  albumSlug: string;
+}
+
+const { images, albumSlug } = Astro.props;
+---
+<div class="photo-grid" id="album-grid">
+  {images.map((img) => (
+    <a
+      href={`/photography/${albumSlug}/${img.file}`}
+      class="photo-grid-item"
+      data-pswp-width="1600"
+      data-pswp-height="1200"
+    >
+      <img
+        src={`/photography/${albumSlug}/${img.file}`}
+        alt={img.caption ?? ''}
+        loading="lazy"
+      />
+    </a>
+  ))}
+</div>

@@ -1,0 +1,32 @@
+---
+import '../styles/prose.css';
+import PageLayout from './PageLayout.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  date?: Date;
+  readTime?: number;
+}
+
+const { title, description, date, readTime } = Astro.props;
+const formatted = date ? date.toISOString().slice(0, 10) : undefined;
+---
+<PageLayout title={title} description={description}>
+  <article>
+    <header style="margin-bottom: var(--space-xl);">
+      <p class="label">Writing —</p>
+      <h1 style="margin-top: var(--space-sm);">{title}</h1>
+      {(formatted || readTime) && (
+        <p class="card-meta" style="margin-top: var(--space-sm);">
+          {formatted}
+          {formatted && readTime ? ' · ' : ''}
+          {readTime ? `${readTime} min read` : ''}
+        </p>
+      )}
+    </header>
+    <div class="prose">
+      <slot />
+    </div>
+  </article>
+</PageLayout>

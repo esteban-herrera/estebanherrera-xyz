@@ -1,0 +1,121 @@
+/* === TOKENS === */
+:root {
+  --color-bg:        #F5F0EB;
+  --color-surface:   #EDEAE4;
+  --color-ink:       #0D0D0D;
+  --color-ink-muted: #555555;
+  --color-ink-faint: #AAAAAA;
+  --color-accent:    #0047AB;
+  --color-accent-bg: #E8EEF8;
+  --color-invert-bg: #0D0D0D;
+  --color-invert-fg: #F5F0EB;
+
+  --font-mono: 'Courier New', Courier, monospace;
+
+  --space-xs:  4px;
+  --space-sm:  8px;
+  --space-md:  16px;
+  --space-lg:  32px;
+  --space-xl:  64px;
+  --space-2xl: 128px;
+
+  --max-width: 900px;
+  --gutter:    clamp(1rem, 4vw, 3rem);
+
+  --border-heavy:  2px solid var(--color-ink);
+  --border-medium: 1.5px solid var(--color-ink);
+  --border-light:  1px solid var(--color-ink-faint);
+  --border-accent: 2px solid var(--color-accent);
+}
+
+/* === RESET === */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+img, video {
+  max-width: 100%;
+  display: block;
+}
+
+/* === BASE === */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--color-ink);
+  background: var(--color-bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* === TYPOGRAPHY === */
+h1 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.0;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* === LAYOUT === */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+hr {
+  border: none;
+  border-top: var(--border-heavy);
+  margin: var(--space-lg) 0;
+}
+
+/* === SECTION LABEL === */
+.label {
+  display: inline-block;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* === PAGE HEADER === */
+.page-header {
+  padding: var(--space-xl) 0 var(--space-lg);
+  border-bottom: var(--border-heavy);
+  margin-bottom: var(--space-xl);
+}
+
+.page-header h1 {
+  margin-top: var(--space-sm);
+}
+
+.page-header p {
+  margin-top: var(--space-md);
+  color: var(--color-ink-muted);
+  max-width: 600px;
+}

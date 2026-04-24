@@ -1,0 +1,16 @@
+---
+const pathname = Astro.url.pathname;
+const isActive = (path: string) =>
+  path === '/' ? pathname === '/' : pathname.startsWith(path);
+---
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="/" class="nav-logo">Esteban Herrera</a>
+    <ul class="nav-links">
+      <li><a href="/writing" class="nav-link" aria-current={isActive('/writing') ? 'page' : undefined}>Writing</a></li>
+      <li><a href="/projects" class="nav-link" aria-current={isActive('/projects') ? 'page' : undefined}>Projects</a></li>
+      <li><a href="/photography" class="nav-link" aria-current={isActive('/photography') ? 'page' : undefined}>Photography</a></li>
+      <li><a href="/about" class="nav-link" aria-current={isActive('/about') ? 'page' : undefined}>About</a></li>
+    </ul>
+  </div>
+</nav>

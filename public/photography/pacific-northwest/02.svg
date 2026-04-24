@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#2A3A2A"/>
+  <rect x="320" y="0" width="80" height="600" fill="#1A2A1A"/>
+  <rect x="360" y="0" width="40" height="600" fill="#151E15"/>
+  <text x="400" y="320" font-family="Courier New, monospace" font-size="18" font-weight="bold" text-anchor="middle" fill="#F5F0EB" opacity="0.6">Old growth Douglas fir</text>
+</svg>
